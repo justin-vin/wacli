@@ -10,6 +10,7 @@ import (
 
 	"github.com/steipete/wacli/internal/wa"
 	"go.mau.fi/whatsmeow"
+	"go.mau.fi/whatsmeow/appstate"
 	waProto "go.mau.fi/whatsmeow/binary/proto"
 	"go.mau.fi/whatsmeow/types"
 	"go.mau.fi/whatsmeow/types/events"
@@ -248,5 +249,9 @@ func (f *fakeWA) Logout(ctx context.Context) error {
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	f.authed = false
+	return nil
+}
+
+func (f *fakeWA) SendAppState(ctx context.Context, patch appstate.PatchInfo) error {
 	return nil
 }

@@ -18,6 +18,9 @@ func newChatsCmd(flags *rootFlags) *cobra.Command {
 	}
 	cmd.AddCommand(newChatsListCmd(flags))
 	cmd.AddCommand(newChatsShowCmd(flags))
+	cmd.AddCommand(newChatsArchiveCmd(flags))
+	cmd.AddCommand(newChatsClearCmd(flags))
+	cmd.AddCommand(newChatsDeleteCmd(flags))
 	return cmd
 }
 
